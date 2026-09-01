@@ -1,6 +1,6 @@
 [tools]
-hugo-extended = 'latest'
-node = 'latest'
+hugo-extended = '0.162.1'
+node = '22'
 go = 'latest'
 
 [tasks.install]
