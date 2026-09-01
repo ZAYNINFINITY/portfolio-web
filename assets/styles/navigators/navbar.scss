@@ -1,0 +1,404 @@
+// =====================================================================
+// Object-Ledge fsociety rail nav
+// Custom override of the Toha top navbar: dark industrial "warning
+// shelf" with amber status-LED orbs, monospace labels + chapter chips.
+// =====================================================================
+
+$fs-amber:          #f59e0b;
+$fs-amber-bright:   #fbbf24;
+$fs-amber-deep:     #b45309;
+$fs-mono:           ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", Menlo, monospace;
+
+.top-navbar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  min-height: 58px;
+  z-index: 99999;
+  margin: 0;
+  padding-top: 0;
+  color: #334155;
+  background-color: #f8fafc;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.14);
+  transition: background-color 0.3s ease-out, box-shadow 0.3s ease-out;
+
+  &.shadow {
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  .ledge-container {
+    display: flex;
+    align-items: stretch;
+    min-height: 58px;
+  }
+
+  // ---------- brand ----------
+  .ledge-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    line-height: 1.15;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-right: 1.25rem;
+    text-decoration: none !important;
+
+    .brand-sub {
+      font-family: $fs-mono;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      color: $fs-amber;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+      pointer-events: none;
+    }
+
+    &:hover .brand-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // ---------- the rail row ----------
+  .ledge-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.2rem;
+    height: 100%;
+  }
+
+  .ledge-item {
+    display: flex;
+    align-items: stretch;
+
+    .ledge-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 11px 8px;
+      height: 100%;
+      text-decoration: none !important;
+      border-bottom: 0 !important;
+      transition: transform 0.2s ease-out;
+
+      .ledge-idx {
+        font-family: $fs-mono;
+        font-size: 8px;
+        line-height: 1;
+        letter-spacing: 0.05em;
+        color: rgba(100, 116, 139, 0.55);
+        transition: color 0.2s ease-out;
+      }
+
+      .ledge-orb {
+        width: 22px;
+        height: 22px;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #e2e8f0, #cbd5e1);
+        border: 1px solid rgba(180, 83, 9, 0.3);
+        color: #0f172a;
+        box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
+        transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+
+        svg,
+        i {
+          width: 13px;
+          height: 13px;
+        }
+      }
+
+      .ledge-label {
+        margin-top: 3px;
+        font-family: $fs-mono;
+        font-size: 9.5px;
+        line-height: 1;
+        letter-spacing: 0.06em;
+        text-transform: lowercase;
+        color: #64748b;
+        transition: color 0.2s ease-out, text-shadow 0.2s ease-out;
+      }
+
+      // soft contact shadow sitting on the rail
+      .ledge-shadow {
+        position: absolute;
+        left: 50%;
+        bottom: 3px;
+        width: 34px;
+        height: 6px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(15, 23, 42, 0.28), transparent);
+        pointer-events: none;
+        opacity: 0.8;
+        transition: opacity 0.2s ease-out;
+      }
+
+      // ---------- hover ----------
+      &:hover {
+        .ledge-idx {
+          color: $fs-amber-deep;
+        }
+        .ledge-orb {
+          transform: translateY(-3px);
+          border-color: rgba(245, 158, 11, 0.65);
+          box-shadow: 0 5px 11px rgba(15, 23, 42, 0.28), 0 0 0 3px rgba(245, 158, 11, 0.14), 0 0 14px rgba(245, 158, 11, 0.2);
+        }
+        .ledge-label {
+          color: $fs-amber-deep;
+        }
+        .ledge-shadow {
+          opacity: 1;
+        }
+      }
+
+      // ---------- active (Bootstrap scrollspy) ----------
+      &.active {
+        .ledge-idx {
+          color: $fs-amber-deep;
+        }
+        .ledge-orb {
+          transform: translateY(-3px);
+          border-color: $fs-amber;
+          box-shadow: 0 5px 12px rgba(15, 23, 42, 0.3), 0 0 0 3px rgba(245, 158, 11, 0.22), 0 0 18px rgba(245, 158, 11, 0.38);
+        }
+        .ledge-label {
+          color: $fs-amber-deep;
+          text-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+        }
+        .ledge-shadow {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  // ---------- misc chrome ----------
+  .feather-sidebar,
+  .feather-menu {
+    width: 1.4rem;
+    height: 1.4rem;
+    stroke: #475569;
+  }
+
+  .dropdown-menu {
+    box-shadow: 0 8px 56px rgba(15, 80, 100, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.14);
+    background-color: #fff;
+    padding: 0.35rem 0.4rem;
+
+    a {
+      color: #334155;
+      text-decoration: none !important;
+    }
+  }
+
+  #themeMenu {
+    min-width: 3rem;
+
+    img.theme-icon {
+      display: block !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+
+  // ================= transparent (over hero image) =================
+  &.transparent-navbar {
+    background-color: transparent !important;
+    border-bottom-color: rgba(245, 158, 11, 0.16);
+
+    .ledge-brand {
+      color: #f1f5f9;
+    }
+
+    .ledge-link {
+      .ledge-idx {
+        color: rgba(226, 232, 240, 0.45);
+      }
+
+      .ledge-orb {
+        background: radial-gradient(circle at 30% 30%, rgba(51, 65, 85, 0.95), rgba(15, 23, 42, 0.9));
+        border-color: rgba(245, 158, 11, 0.4);
+        color: #e2e8f0;
+      }
+
+      .ledge-label {
+        color: rgba(226, 232, 240, 0.78);
+      }
+
+      .ledge-shadow {
+        background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+      }
+
+      &:hover,
+      &.active {
+        .ledge-idx {
+          color: $fs-amber-bright;
+        }
+        .ledge-label {
+          color: $fs-amber-bright;
+        }
+        .ledge-orb {
+          border-color: $fs-amber-bright;
+        }
+      }
+    }
+
+    .feather-sidebar,
+    .feather-menu {
+      stroke: #e2e8f0;
+    }
+  }
+
+  // =========================== mobile ==============================
+  @media (max-width: 1199.98px) {
+    min-height: 56px;
+
+    .ledge-container {
+      flex-wrap: wrap;
+      min-height: 56px;
+    }
+
+    .navbar-collapse.show,
+    .navbar-collapse.collapsing {
+      background-color: inherit;
+      padding-left: 0;
+
+      .ledge-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.35rem 0 0.6rem;
+        width: 100%;
+      }
+
+      .ledge-item {
+        width: 100%;
+
+        .ledge-link {
+          flex-direction: row;
+          justify-content: flex-start;
+          gap: 0.6rem;
+          padding: 0.45rem 0.75rem;
+          height: auto;
+
+          .ledge-idx {
+            order: 1;
+            width: 22px;
+            text-align: right;
+          }
+          .ledge-orb {
+            order: 2;
+            margin-top: 0;
+          }
+          .ledge-label {
+            order: 3;
+            margin-top: 0;
+            font-size: 12px;
+          }
+          .ledge-shadow {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ========================== dark theme =============================
+html[data-theme='dark'] {
+  .top-navbar {
+    color: #cbd5e1;
+    background-color: #1f2937;
+
+    &.shadow {
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .ledge-brand {
+      color: #f1f5f9;
+    }
+
+    .ledge-link {
+      .ledge-idx {
+        color: rgba(148, 163, 184, 0.5);
+      }
+
+      .ledge-orb {
+        background: radial-gradient(circle at 30% 30%, #334155, #111827);
+        border-color: rgba(245, 158, 11, 0.28);
+        color: #cbd5e1;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+      }
+
+      .ledge-label {
+        color: #94a3b8;
+      }
+
+      .ledge-shadow {
+        background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+      }
+
+      &:hover {
+        .ledge-idx {
+          color: $fs-amber;
+        }
+        .ledge-orb {
+          border-color: rgba(251, 191, 36, 0.6);
+          box-shadow: 0 5px 11px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(245, 158, 11, 0.16), 0 0 14px rgba(245, 158, 11, 0.24);
+        }
+        .ledge-label {
+          color: $fs-amber-bright;
+        }
+      }
+
+      &.active {
+        .ledge-idx {
+          color: $fs-amber-bright;
+        }
+        .ledge-orb {
+          transform: translateY(-3px);
+          border-color: $fs-amber;
+          box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(245, 158, 11, 0.24), 0 0 18px rgba(245, 158, 11, 0.42);
+        }
+        .ledge-label {
+          color: $fs-amber-bright;
+          text-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+        }
+      }
+    }
+
+    .dropdown-menu {
+      background-color: #1e293b;
+      border-color: rgba(245, 158, 11, 0.16);
+
+      a {
+        color: #f1f5f9;
+      }
+    }
+
+    .feather-sidebar,
+    .feather-menu {
+      stroke: #cbd5e1;
+    }
+
+    &.transparent-navbar {
+      background-color: transparent !important;
+    }
+  }
+
+  img.theme-icon {
+    filter: invert(1);
+  }
+}

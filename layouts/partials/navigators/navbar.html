@@ -1,0 +1,143 @@
+{{ $blogEnabled   := site.Params.features.blog.enable   | default false }}
+{{ $blogTitle  := site.Params.features.blog.title | default (i18n "posts") }}
+{{ $notesEnabled  := site.Params.features.notes.enable  | default false }}
+{{ $notesTitle := site.Params.features.notes.title  | default (i18n "notes") }}
+
+{{/* keep backward compatibility for blog post */}}
+{{ if site.Params.enableBlogPost }}
+  {{ $blogEnabled = true }}
+{{ end }}
+
+{{ $customMenus := site.Params.customMenus }}
+{{ if (index site.Data site.Language.Lang).site.customMenus }}
+  {{ $customMenus = (index site.Data site.Language.Lang).site.customMenus }}
+{{ end }}
+
+{{ $sections := site.Data.sections }}
+{{ if (index site.Data site.Language.Lang).sections }}
+  {{ $sections = (index site.Data site.Language.Lang).sections }}
+{{ end }}
+
+{{ $navBarTitle := (index site.Data site.Language.Lang).site.navBarTitle }}
+{{ if not $navBarTitle }}
+  {{ $navBarTitle = site.Title }}
+{{ end }}
+
+{{/* fsociety ledge maps: ambient icons + chapter indices, keyed by section id */}}
+{{ $ledgeIcons := dict
+  "home" "home"
+  "about" "user"
+  "skills" "zap"
+  "experiences" "briefcase"
+  "education" "book-open"
+  "projects" "code"
+  "achievements" "award"
+}}
+{{ $ledgeIdx := dict
+  "home" "0"
+  "about" "1"
+  "skills" "2"
+  "experiences" "3"
+  "education" "4"
+  "projects" "5"
+  "achievements" "6"
+}}
+
+<nav class="navbar navbar-expand-xl top-navbar {{ if .IsHome }}transparent-navbar homepage{{ end }}" id="top-navbar" aria-label="main">
+  <div class="container ledge-container">
+    {{ if not .IsHome }}
+    <button class="navbar-toggler navbar-light" id="sidebar-toggler" type="button">
+      <i data-feather="sidebar"></i>
+    </button>
+    {{ end }}
+
+    <a class="navbar-brand ledge-brand" href="{{ site.BaseURL | relLangURL }}">
+      <span class="brand-text">{{- $navBarTitle -}}</span>
+      <span class="brand-sub" aria-hidden="true">hello, friend.</span>
+    </a>
+
+    <button
+      class="navbar-toggler {{if .IsHome}}navbar-dark{{else}}navbar-light{{end}}"
+      id="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#top-nav-items"
+      aria-controls="top-nav-items"
+      aria-label="menu"
+    >
+      <i data-feather="menu"></i>
+    </button>
+
+    <div class="collapse navbar-collapse dynamic-navbar" id="top-nav-items">
+      <ul class="nav navbar-nav ms-auto ledge-row">
+        {{/* HOME */}}
+        <li class="nav-item ledge-item">
+          <a class="nav-link ledge-link" href="{{ if .IsHome }}#home{{ else }}{{ site.BaseURL | relLangURL }}#home{{ end }}" title="{{ i18n "home" }}">
+            <span class="ledge-idx">[{{ index $ledgeIdx "home" }}]</span>
+            <span class="ledge-orb"><i data-feather="{{ index $ledgeIcons "home" }}"></i></span>
+            <span class="ledge-label">{{ i18n "home" | lower }}</span>
+            <span class="ledge-shadow" aria-hidden="true"></span>
+          </a>
+        </li>
+        {{ if $sections }}
+          {{ range sort $sections "section.weight" }}
+            {{ if and (.section.enable) (.section.showOnNavbar) }}
+              {{ $sectionID := partial "helpers/get-section-id.html" . }}
+              {{ $icon := index $ledgeIcons $sectionID | default "circle" }}
+              {{ $idx := index $ledgeIdx $sectionID | default "·" }}
+              <li class="nav-item ledge-item">
+                <a class="nav-link ledge-link" href="{{ partial "helpers/get-section-url.html" . }}" title="{{ .section.name }}">
+                  <span class="ledge-idx">[{{ $idx }}]</span>
+                  <span class="ledge-orb"><i data-feather="{{ $icon }}"></i></span>
+                  <span class="ledge-label">{{ lower .section.name }}</span>
+                  <span class="ledge-shadow" aria-hidden="true"></span>
+                </a>
+              </li>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+
+        {{ if $blogEnabled }}
+          <li class="nav-item ledge-item">
+            <a class="nav-link ledge-link" id="blog-link" href="{{ path.Join (site.BaseURL | relLangURL) "posts" }}" title="{{ $blogTitle }}">
+              <span class="ledge-idx">[b]</span>
+              <span class="ledge-orb"><i data-feather="edit-3"></i></span>
+              <span class="ledge-label">{{ $blogTitle | lower }}</span>
+              <span class="ledge-shadow" aria-hidden="true"></span>
+            </a>
+          </li>
+        {{ end }}
+        {{ if $notesEnabled }}
+          <li class="nav-item ledge-item">
+            <a class="nav-link ledge-link" id="note-link" href="{{ path.Join (site.BaseURL | relLangURL) "notes" }}" title="{{ $notesTitle }}">
+              <span class="ledge-idx">[n]</span>
+              <span class="ledge-orb"><i data-feather="file-text"></i></span>
+              <span class="ledge-label">{{ $notesTitle | lower }}</span>
+              <span class="ledge-shadow" aria-hidden="true"></span>
+            </a>
+          </li>
+        {{ end }}
+
+        {{ range $customMenus }}
+          {{ if (not .hideFromNavbar) }}
+            <li class="nav-item ledge-item">
+              <a class="nav-link ledge-link" href="{{ .url }}" title="{{ .name }}">
+                <span class="ledge-idx">[+]</span>
+                <span class="ledge-orb"><i data-feather="external-link"></i></span>
+                <span class="ledge-label">{{ .name | lower }}</span>
+                <span class="ledge-shadow" aria-hidden="true"></span>
+              </a>
+            </li>
+          {{ end }}
+        {{ end }}
+
+        {{ if .IsTranslated }}
+          {{ partial "navigators/lang-selector.html" . }}
+        {{ end }}
+        {{ if or site.Params.features.darkMode.enable site.Params.features.theme.enable }}
+          {{ partial "navigators/theme-selector.html" . }}
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</nav>
