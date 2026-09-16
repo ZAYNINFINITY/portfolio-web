@@ -1,0 +1,56 @@
+{{ $sectionID := replace (lower .section.name) " " "-" }}
+{{ if .section.id }}
+  {{ $sectionID = .section.id }}
+{{ end }}
+
+<section class="container-fluid anchor pb-5 achievements-section" aria-labelledby="{{ $sectionID }}-heading">
+  {{ if not .section.hideTitle }}
+    <h1 class="text-center" id="{{ $sectionID }}-heading">
+      <span id="{{ $sectionID }}"></span>{{ .section.name }}
+    </h1>
+  {{ end }}
+
+  {{ if .achievements }}
+    <div class="container">
+      <div class="row g-4 cert-grid">
+        {{ range $item := .achievements }}
+          {{ $image := resources.Get $item.image }}
+          {{ $thumb := "" }}
+          {{ $large := "" }}
+          {{ if $image }}
+            {{ $thumb = $image.Fill "640x400 Center webp q80" }}
+            {{ $large = $image.Resize "x1600 webp q85" }}
+          {{ end }}
+          <div class="col-12 col-md-6 col-xl-4 cert-cell">
+            <button type="button" class="cert-card" data-src="{{ with $large }}{{ .RelPermalink }}{{ end }}">
+              {{ if $thumb }}
+                <img class="cert-thumb" src="{{ $thumb.RelPermalink }}" alt="{{ $item.title }}" loading="lazy" />
+              {{ end }}
+              <span class="cert-title">{{ $item.title }}{{ if $item.url }} <i class="fa-solid fa-arrow-up-right-from-square cert-title-icon"></i>{{ end }}</span>
+              <span class="cert-meta d-none">
+                <span class="m-title">{{ $item.title }}</span>
+                <span class="m-summary">{{ $item.summary | plainify }}</span>
+              </span>
+            </button>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  {{ end }}
+
+  <div class="cert-lightbox" id="certLightbox" role="dialog" aria-modal="true" aria-label="Certificate preview" hidden>
+    <div class="cert-lightbox-backdrop" data-close></div>
+    <div class="cert-lightbox-panel">
+      <button type="button" class="cert-lightbox-close" data-close aria-label="Close">&times;</button>
+      <img class="cert-lightbox-img" id="certLightboxImg" src="" alt="Certificate preview" />
+      <div class="cert-lightbox-caption">
+        <h4 id="certLightboxTitle"></h4>
+        <p id="certLightboxText"></p>
+      </div>
+    </div>
+  </div>
+
+  {{ with resources.Get "scripts/cert-lightbox.js" | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
+</section>

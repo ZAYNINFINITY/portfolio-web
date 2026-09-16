@@ -1,0 +1,93 @@
+{{ $name := .name }}
+{{- $initials := "" -}}
+{{- range $idx, $word := split $name " " -}}
+  {{- if lt $idx 2 -}}
+    {{- $initials = printf "%s%s" $initials (substr $word 0 1) -}}
+  {{- end -}}
+{{- end -}}
+
+<div
+  class="col-sm-12 col-md-6 col-lg-4 filtr-item"
+  data-category='all, {{ delimit  .tags ","}}'
+>
+  <div class="card project-card h-100">
+    <a href="{{ if .repo }}{{ .repo }}{{ else if .url }}{{ .url }}{{ else }}javascript:void(0){{ end }}" {{ if or .repo .url }}target="_blank" rel="noopener"{{ end }}>
+      {{ $img := "" }}
+      {{ if .image }}{{ $img = resources.Get .image }}{{ end }}
+      {{ with $img }}
+        <div class="card-head">
+          {{ if eq .MediaType.SubType "svg" }}
+            <img class="project-head-img" src="{{ .RelPermalink }}" alt="{{ $name }}" />
+          {{ else }}
+            {{ $fit := .Fit "640x360 Center webp q80" }}
+            <img class="project-head-img" src="{{ $fit.RelPermalink }}" alt="{{ $name }}" />
+          {{ end }}
+        </div>
+      {{ else }}
+        <div class="card-head card-head-placeholder">
+          <span class="card-head-initials">{{ upper $initials }}</span>
+        </div>
+      {{ end }}
+      {{ if eq .timeline "Coming Soon" }}
+        <span class="project-badge">Coming Soon</span>
+      {{ end }}
+      <div class="card-header">
+        <div class="d-flex align-items-center">
+          {{ if .logo }}
+            {{ if eq (len (findRE ".*/.*" .logo) ) 0 }}
+              <i style="padding-right: 0.25em" class="{{ .logo }} h4"></i>
+            {{ else }}
+              {{ $logoImage := resources.Get .logo }}
+              {{ with $logoImage }}
+                {{ if eq .MediaType.SubType "svg" }}
+                  <img class="card-img-xs" src="{{ .RelPermalink }}" alt="{{ $name }}" />
+                {{ else }}
+                  {{ $fitLogo := .Fit "24x24" }}
+                  <img class="card-img-xs" src="{{ $fitLogo.RelPermalink }}" alt="{{ $name }}" />
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+          <h5 class="card-title mb-0">{{ $name }}</h5>
+        </div>
+        <div class="sub-title">
+          <span>{{ .role }}</span>
+          <span>{{ .timeline }}</span>
+        </div>
+      </div>
+    </a>
+    <div class="card-body pt-1 pb-2 d-flex flex-column">
+      <p class="project-desc">{{ .summary | markdownify }}</p>
+      <!-- Display project card technology tags -->
+      <div class="project-card-footer mt-auto">
+        {{ if .tags }}
+          <div class="project-tags-holder">
+            {{ range $index,$tag:= .tags }}
+              <span class="project-tag">{{ $tag }}</span>
+            {{ end }}
+          </div>
+        {{ end }}
+        <div class="project-btn-holder">
+          {{ if .repo }}
+          <a
+            class="btn btn-outline-info btn-sm project-btn"
+            href="{{ .repo }}"
+            target="_blank"
+            rel="noopener"
+            ><i class="fa-brands fa-github pe-1"></i>View Code</a
+          >
+          {{ else if .url }}
+          <span>
+            <a
+              class="btn btn-outline-info btn-sm"
+              href="{{ .url }}"
+              target="_blank" rel="noopener"
+              >{{ i18n "project_details" }}</a
+            >
+          </span>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

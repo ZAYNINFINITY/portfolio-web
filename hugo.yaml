@@ -1,4 +1,4 @@
-baseURL: https://zayninfinity.github.io/
+baseURL: https://zainportfoli0.netlify.app/
 title: "Zain Ul Abideen"
 
 module:
@@ -37,7 +37,7 @@ outputs:
 enableEmoji: true
 
 params:
-  background: /images/site/background.jpg
+  background: /images/site/background.webp
 
   # No logo — shows site title as text in navbar cleanly
   logo:
@@ -83,8 +83,17 @@ params:
     flags:
       enable: false
 
+    flowchart:
+      enable: false
+
+    math:
+      enable: false
+
+    videoplayer:
+      enable: false
+
     syntaxHighlight:
-      enable: true
+      enable: false
 
     copyCodeButton:
       enable: true

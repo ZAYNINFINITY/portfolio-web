@@ -20,6 +20,14 @@ buttons:
   filter: "systems"
 
 projects:
+- name: POS-it
+  logo: /images/sections/projects/pos_logo.png
+  image: /images/sections/projects/pos-it-landing.png
+  role: Solo Developer
+  timeline: "Coming Soon"
+  summary: Professional offline point-of-sale system built with Electron, React, and SQLite. Featuring real-time inventory, multi-user support, PDF invoicing, and auto-updates. Currently in production-grade development.
+  tags: ["desktop", "fullstack"]
+
 - name: Collaborative Workspace Platform
   logo: /images/sections/projects/collab-logo.svg
   image: /images/sections/projects/collab-cover.svg
@@ -29,20 +37,12 @@ projects:
   summary: Full-stack MERN collaboration platform with live chat via Socket.io, multi-user document editing, Kanban task boards, and OAuth 2.0 authentication. Built to handle concurrent users with real-time event broadcasting.
   tags: ["fullstack", "realtime"]
 
-- name: POS-it
-  logo: /images/sections/projects/pos_logo.png
-  image: /images/sections/projects/pos_logo.png
-  role: Solo Developer
-  timeline: "Coming Soon"
-  summary: Professional offline point-of-sale system built with Electron, React, and SQLite. Featuring real-time inventory, multi-user support, PDF invoicing, and auto-updates. Currently in production-grade development.
-  tags: ["desktop", "fullstack"]
-
 - name: ZSE Store
   logo: /images/sections/projects/zse.jpg
   image: /images/sections/projects/zse.jpg
   role: Solo Developer
   timeline: "2024"
-  url: "https://zsesanitary.com"
+  url: "https://zsestore.netlify.app"
   summary: Live e-commerce site for a real sanitary and electric products business. Built with a full product catalog, brand filtering, WhatsApp order integration, and a clean responsive UI.
   tags: ["fullstack"]
 
@@ -60,6 +60,7 @@ projects:
   image: /images/sections/projects/streamerdash.jpg
   role: Solo Developer
   timeline: "2025"
+  url: "https://streamer-dash.netlify.app"
   summary: Browser-based streamer face-clicking game. Pick a Hero, Villain, and Ghost from real streamers, click hero faces for points while avoiding villains. Built as a fun interactive web experience.
   tags: ["fullstack"]
 

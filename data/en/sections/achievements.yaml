@@ -7,16 +7,21 @@ section:
 
 achievements:
 - title: Claude Code 101
+  image: images/sections/achievements/claude-code-101.png
   summary: Completed Anthropic Academy's foundational course on Claude Code — covering prompt engineering, code generation, and AI-assisted development workflows.
 
 - title: Claude Platform 101
+  image: images/sections/achievements/claude-platform-101.png
   summary: Completed Anthropic Academy's overview of the Claude platform — core capabilities, API usage patterns, and integrating Claude into web applications.
 
 - title: Claude Code in Action
+  image: images/sections/achievements/claude-code-in-action.png
   summary: Completed Anthropic Academy's hands-on course on building real projects with Claude Code — agentic coding, tool use, and production workflows.
 
 - title: Claude with Anthropic API
+  image: images/sections/achievements/claude-api.png
   summary: Completed Anthropic Academy's developer course on the Claude API — building applications with messages, tool use, streaming, and system prompts.
 
 - title: Introduction to MCP
+  image: images/sections/achievements/intro-to-mcp.png
   summary: Completed Anthropic Academy's course on Model Context Protocol — building MCP servers, connecting Claude to external tools, and extending AI capabilities.
