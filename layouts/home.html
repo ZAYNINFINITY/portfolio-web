@@ -1,0 +1,10 @@
+{{- /* Publish the original Hugo assets used by the portfolio. The standalone
+       HTML is also directly previewable without the theme's JS bundle. */ -}}
+{{- range slice "images/author/avatar.png" "images/site/background.webp" "images/sections/projects/foyer.png" "images/sections/projects/pos-it-landing.png" "images/sections/projects/collab-cover.svg" "images/sections/projects/dsa-cover.svg" "images/sections/projects/zse.jpg" "images/sections/projects/scrollstreak.jpg" "images/sections/achievements/claude-code-101.png" "images/sections/achievements/claude-platform-101.png" "images/sections/achievements/claude-code-in-action.png" "images/sections/achievements/claude-api.png" "images/sections/achievements/intro-to-mcp.png" -}}
+  {{- with resources.Get . -}}
+    {{- $published := .RelPermalink -}}
+  {{- else -}}
+    {{- errorf "Portfolio image missing: %s" . -}}
+  {{- end -}}
+{{- end -}}
+{{- readFile "portfolio/index.html" | safeHTML -}}

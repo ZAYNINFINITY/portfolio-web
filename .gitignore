@@ -3,3 +3,4 @@ node_modules/*
 public/*
 .vscode/
 desktop.ini
+.portfolio-preview/

@@ -1,43 +1,35 @@
-# portfolio-web
+# Zain Ul Abideen — portfolio
 
-My personal portfolio — built with [Hugo](https://gohugo.io/) and the [Toha](https://github.com/hugo-toha/toha) theme.
+Live site: https://zainportfoli0.netlify.app/
 
-**Live site:** [zayninfinity.github.io](https://zayninfinity.github.io/)
+The homepage is a custom, responsive HTML/CSS/JavaScript experience hosted in the existing Hugo/Toha project. It uses original images and real project evidence, with no frontend framework or animation dependency. The original Toha theme, configuration and section data remain in the repository.
 
-### Stack
+## Editing the homepage
 
-Hugo + Go modules, Tailwind CSS, deployed on Netlify.
+- `portfolio/index.html`: personal profile, featured project case studies, experience and links.
+- `static/files/portfolio/portfolio.css`: design system and responsive layouts.
+- `static/files/portfolio/portfolio.js`: project filters, navigation, theme, and certificate viewer.
+- `assets/images/`: image assets published by Hugo's `layouts/home.html`.
+- `static/files/resume.pdf`: current CV.
 
-### Sections
+## Development
 
-- **About** — bio, social links, skill badges
-- **Skills** — filterable grid with project context per skill
-- **Experience** — work history + education
-- **Projects** — cards with live links, repos, and descriptions
-- **Education** — coursework and extracurriculars
+Use the existing Hugo workflow with mise:
 
-### Updating content
-
-All content lives in `data/en/sections/*.yaml`. No code changes needed — edit the YAML, push, Netlify rebuilds automatically.
-
-| File | Controls |
-|------|----------|
-| `about.yaml` | Bio, social links, resume |
-| `skills.yaml` | Tech stack grid |
-| `projects.yaml` | Project cards |
-| `experiences.yaml` | Work + education history |
-
-### Running locally
-
-```bash
-git clone https://github.com/ZAYNINFINITY/portfolio-web.git
-cd portfolio-web
-hugo mod install
-hugo server
+```sh
+mise install
+mise run server
 ```
 
-Site runs at `localhost:1313`.
+For an independent preview of just the custom homepage (Node.js 22+):
 
-### License
+```sh
+node scripts/preview-portfolio.mjs
+python -m http.server 8000 --directory .portfolio-preview
+```
+
+Open http://localhost:8000. The preview is not a replacement for the full Hugo production build. Netlify retains its existing Hugo deployment configuration.
+
+## License
 
 MIT
